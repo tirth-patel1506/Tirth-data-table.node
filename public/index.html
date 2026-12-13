@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Data Table</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">P</span>
+        <div>
+          <h1>Product Data Table</h1>
+          <p class="sub">Manage products, brands and categories</p>
+        </div>
+      </div>
+      <button class="btn primary" id="addBtn" type="button">+ Add product</button>
+    </header>
+
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span class="stat-label">Total products</span><strong id="statTotal">0</strong></div>
+      <div class="stat"><span class="stat-label">Categories</span><strong id="statCats">0</strong></div>
+      <div class="stat"><span class="stat-label">Average price</span><strong id="statAvg">–</strong></div>
+      <div class="stat"><span class="stat-label">Highest price</span><strong id="statMax">–</strong></div>
+    </section>
+
+    <section class="toolbar" aria-label="Search and filters">
+      <div class="search-box">
+        <input id="search" type="search" placeholder="Search by name, brand or category" autocomplete="off">
+      </div>
+      <select id="category" aria-label="Filter by category">
+        <option value="">All categories</option>
+      </select>
+      <select id="sort" aria-label="Sort products">
+        <option value="">Newest first</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name-asc">Name: A to Z</option>
+        <option value="name-desc">Name: Z to A</option>
+      </select>
+      <button class="btn ghost" id="resetBtn" type="button">Reset</button>
+    </section>
+
+    <p class="count" id="count" aria-live="polite"></p>
+
+    <section class="card">
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Product name</th>
+              <th>Price</th>
+              <th>Category</th>
+              <th>Brand name</th>
+              <th class="th-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="state" id="state" hidden></div>
+
+      <div class="pager" id="pager" hidden>
+        <button class="btn ghost" id="prevBtn" type="button">← Previous</button>
+        <button class="btn ghost" id="nextBtn" type="button">Next →</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Add / Edit dialog -->
+  <dialog id="dlg">
+    <form id="form" novalidate>
+      <h2 id="dlgTitle">Add product</h2>
+
+      <label for="fName">Product name</label>
+      <input id="fName" maxlength="100" autocomplete="off">
+
+      <label for="fPrice">Price (₹)</label>
+      <input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal">
+
+      <label for="fCat">Category</label>
+      <select id="fCat"></select>
+
+      <label for="fBrand">Brand name</label>
+      <input id="fBrand" maxlength="60" autocomplete="off">
+
+      <p class="form-error" id="formError" role="alert" hidden></p>
+
+      <div class="row">
+        <button type="button" class="btn ghost" id="cancel">Cancel</button>
+        <button type="button" class="btn ghost" id="saveAddBtn">Save &amp; add another</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirmation dialog -->
+  <dialog id="confirmDlg">
+    <h2>Delete product?</h2>
+    <p class="confirm-text" id="confirmText"></p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="confirmCancel">Cancel</button>
+      <button type="button" class="btn danger-solid" id="confirmOk">Delete</button>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
